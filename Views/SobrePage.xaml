@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.SobrePage"
+             Title="Sobre"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="22">
+
+            <Image Source="logo_hotel.png"
+                   HeightRequest="120"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,0" />
+
+            <Label Text="App Hotel"
+                   FontSize="30"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Aplicativo de reservas desenvolvido em .NET MAUI para a disciplina de Programação Mobile I."
+                   FontSize="15"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalTextAlignment="Center" />
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="14">
+
+                    <Label Text="Informações"
+                           Style="{StaticResource SectionTitle}" />
+
+                    <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto"
+                          ColumnSpacing="12" RowSpacing="12">
+
+                        <Label Grid.Row="0" Grid.Column="0" Text="Desenvolvedor:"
+                               FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Grid.Row="0" Grid.Column="1" Text="Joab Antonio"
+                               Style="{StaticResource InfoLabel}" />
+
+                        <Label Grid.Row="1" Grid.Column="0" Text="Ano:"
+                               FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="2026"
+                               Style="{StaticResource InfoLabel}" />
+
+                        <Label Grid.Row="2" Grid.Column="0" Text="Versão:"
+                               FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Grid.Row="2" Grid.Column="1" Text="1.0"
+                               Style="{StaticResource InfoLabel}" />
+
+                        <Label Grid.Row="3" Grid.Column="0" Text="Curso:"
+                               FontAttributes="Bold" TextColor="{StaticResource Primary}" />
+                        <Label Grid.Row="3" Grid.Column="1" Text="Técnico em Desenvolvimento de Sistemas"
+                               Style="{StaticResource InfoLabel}" />
+                    </Grid>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Tecnologias"
+                           Style="{StaticResource SectionTitle}" />
+                    <Label Text="• .NET MAUI / C#" Style="{StaticResource InfoLabel}" />
+                    <Label Text="• XAML para a interface gráfica" Style="{StaticResource InfoLabel}" />
+                    <Label Text="• BindingContext / Data Binding" Style="{StaticResource InfoLabel}" />
+                    <Label Text="• Componentes: Image, Stepper, DatePicker, Picker, Switch" Style="{StaticResource InfoLabel}" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="© 2026 Joab Antonio — Todos os direitos reservados"
+                   FontSize="12"
+                   TextColor="{StaticResource TextSecondary}"
+                   HorizontalOptions="Center"
+                   Margin="0,0,0,20" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

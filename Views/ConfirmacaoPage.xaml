@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:MauiAppHotel.Models"
+             x:Class="MauiAppHotel.Views.ConfirmacaoPage"
+             x:DataType="models:Reserva"
+             Title="Confirmação"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+
+            <Image Source="icon_check.png"
+                   HeightRequest="90"
+                   Aspect="AspectFit"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Reserva confirmada!"
+                   FontSize="24"
+                   FontAttributes="Bold"
+                   TextColor="{StaticResource Primary}"
+                   HorizontalOptions="Center" />
+
+            <!-- Todos os campos abaixo usam {Binding} sobre o BindingContext (Reserva) -->
+            <Frame Style="{StaticResource CardFrame}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Label Text="{Binding NomeHospede, StringFormat='Hóspede: {0}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <Label Text="{Binding TipoQuarto, StringFormat='Quarto: {0}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <Label Text="{Binding QuantidadeHospedes, StringFormat='Hóspedes: {0}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <Label Text="{Binding DataEntrada, StringFormat='Check-in: {0:dd/MM/yyyy}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <Label Text="{Binding DataSaida, StringFormat='Check-out: {0:dd/MM/yyyy}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <Label Text="{Binding Diarias, StringFormat='Diárias: {0}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <Label Text="{Binding CafeDaManha, StringFormat='Café da manhã: {0}'}"
+                           Style="{StaticResource InfoLabel}" />
+
+                    <BoxView HeightRequest="1" Color="{StaticResource Divider}" />
+
+                    <Label Text="{Binding ValorTotal, StringFormat='Total: R$ {0:N2}'}"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}" />
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Nova reserva"
+                    Style="{StaticResource PrimaryButton}"
+                    Clicked="OnNovaReservaClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

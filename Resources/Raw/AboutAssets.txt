@@ -1,0 +1,9 @@
+Os arquivos colocados nesta pasta (Resources/Raw) são copiados para o pacote do
+aplicativo como estão (raw assets) e podem ser lidos em tempo de execução por meio
+da API FileSystem.OpenAppPackageFileAsync.
+
+Exemplo:
+
+    using var stream = await FileSystem.OpenAppPackageFileAsync("nome_do_arquivo.txt");
+    using var reader = new StreamReader(stream);
+    var conteudo = await reader.ReadToEndAsync();

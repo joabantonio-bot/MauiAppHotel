@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiAppHotel.Views.ReservaPage"
+             Title="Reserva"
+             BackgroundColor="{StaticResource PageBackground}">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="0">
+
+            <!-- Banner com imagem do hotel -->
+            <Grid HeightRequest="220">
+                <Image Source="banner_hotel.png"
+                       Aspect="AspectFill" />
+                <BoxView Color="{StaticResource PrimaryDark}"
+                         Opacity="0.45" />
+                <VerticalStackLayout VerticalOptions="End"
+                                     Padding="20,0,20,18"
+                                     Spacing="2">
+                    <Label Text="App Hotel"
+                           FontSize="30"
+                           FontAttributes="Bold"
+                           TextColor="White" />
+                    <Label Text="Faça sua reserva em poucos passos"
+                           FontSize="14"
+                           TextColor="{StaticResource Accent}" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Formulário -->
+            <VerticalStackLayout Padding="20" Spacing="18">
+
+                <Frame Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Dados da reserva"
+                               Style="{StaticResource SectionTitle}" />
+
+                        <!-- Nome do hóspede (Entry) -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Nome do hóspede" Style="{StaticResource FieldLabel}" />
+                            <Entry x:Name="txtNome"
+                                   Placeholder="Ex.: Joab Antonio"
+                                   Text="" />
+                        </VerticalStackLayout>
+
+                        <!-- Tipo de quarto (Picker) -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Tipo de quarto" Style="{StaticResource FieldLabel}" />
+                            <Picker x:Name="pickerQuarto"
+                                    Title="Selecione o quarto"
+                                    SelectedIndexChanged="OnQuartoSelecionado">
+                                <Picker.ItemsSource>
+                                    <x:Array Type="{x:Type x:String}">
+                                        <x:String>Standard - R$ 250,00</x:String>
+                                        <x:String>Luxo - R$ 420,00</x:String>
+                                        <x:String>Suíte Master - R$ 680,00</x:String>
+                                    </x:Array>
+                                </Picker.ItemsSource>
+                            </Picker>
+                        </VerticalStackLayout>
+
+                        <!-- Quantidade de hóspedes (Stepper) -->
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                            <Label Grid.Column="0"
+                                   Text="Quantidade de hóspedes"
+                                   VerticalOptions="Center"
+                                   Style="{StaticResource FieldLabel}" />
+                            <Label Grid.Column="1"
+                                   x:Name="lblQtdHospedes"
+                                   Text="1"
+                                   FontSize="18"
+                                   FontAttributes="Bold"
+                                   TextColor="{StaticResource Primary}"
+                                   VerticalOptions="Center" />
+                            <Stepper Grid.Column="2"
+                                     x:Name="stepperHospedes"
+                                     Minimum="1"
+                                     Maximum="8"
+                                     Increment="1"
+                                     Value="1"
+                                     ValueChanged="OnQtdHospedesChanged" />
+                        </Grid>
+
+                        <!-- Café da manhã (Switch) -->
+                        <Grid ColumnDefinitions="*,Auto">
+                            <Label Grid.Column="0"
+                                   Text="Incluir café da manhã"
+                                   VerticalOptions="Center"
+                                   Style="{StaticResource FieldLabel}" />
+                            <Switch Grid.Column="1"
+                                    x:Name="switchCafe"
+                                    OnColor="{StaticResource Primary}" />
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Frame Style="{StaticResource CardFrame}">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Período da estadia"
+                               Style="{StaticResource SectionTitle}" />
+
+                        <!-- Data de entrada (DatePicker) -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Check-in" Style="{StaticResource FieldLabel}" />
+                            <DatePicker x:Name="dpEntrada"
+                                        Format="dd/MM/yyyy" />
+                        </VerticalStackLayout>
+
+                        <!-- Data de saída (DatePicker) -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="Check-out" Style="{StaticResource FieldLabel}" />
+                            <DatePicker x:Name="dpSaida"
+                                        Format="dd/MM/yyyy" />
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Frame>
+
+                <!-- Botão de confirmação -->
+                <Button Text="Confirmar reserva"
+                        Style="{StaticResource PrimaryButton}"
+                        Clicked="OnConfirmarClicked" />
+
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

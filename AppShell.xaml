@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:views="clr-namespace:MauiAppHotel.Views"
+       x:Class="MauiAppHotel.AppShell"
+       Title="App Hotel"
+       FlyoutBackgroundColor="{StaticResource Primary}">
+
+    <Shell.FlyoutHeaderTemplate>
+        <DataTemplate>
+            <Grid HeightRequest="170" BackgroundColor="{StaticResource PrimaryDark}">
+                <VerticalStackLayout VerticalOptions="Center"
+                                     HorizontalOptions="Center"
+                                     Spacing="6">
+                    <Image Source="logo_hotel.png"
+                           HeightRequest="70"
+                           Aspect="AspectFit" />
+                    <Label Text="App Hotel"
+                           FontSize="22"
+                           FontAttributes="Bold"
+                           TextColor="White"
+                           HorizontalOptions="Center" />
+                    <Label Text="Sua estadia começa aqui"
+                           FontSize="12"
+                           TextColor="{StaticResource Accent}"
+                           HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </DataTemplate>
+    </Shell.FlyoutHeaderTemplate>
+
+    <FlyoutItem Title="Reserva" Icon="icon_home.png">
+        <ShellContent ContentTemplate="{DataTemplate views:ReservaPage}"
+                      Route="ReservaPage" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sobre" Icon="icon_info.png">
+        <ShellContent ContentTemplate="{DataTemplate views:SobrePage}"
+                      Route="SobrePage" />
+    </FlyoutItem>
+
+</Shell>

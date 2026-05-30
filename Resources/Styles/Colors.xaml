@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<?xaml-comp compile="true" ?>
+<ResourceDictionary xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- Paleta personalizada do App Hotel (tons de azul-petróleo e dourado) -->
+    <Color x:Key="Primary">#1B3A4B</Color>
+    <Color x:Key="PrimaryDark">#102530</Color>
+    <Color x:Key="Accent">#E0B973</Color>
+    <Color x:Key="PageBackground">#F4F6F8</Color>
+    <Color x:Key="CardBackground">#FFFFFF</Color>
+    <Color x:Key="TextPrimary">#1F2933</Color>
+    <Color x:Key="TextSecondary">#6B7785</Color>
+    <Color x:Key="Divider">#E1E5EA</Color>
+
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+
+</ResourceDictionary>
